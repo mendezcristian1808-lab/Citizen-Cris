@@ -1,1 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiveM Citizen Config Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-success: #22c55e;
+            --accent-warning: #f59e0b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #2d2d3a;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1025 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .panel-header h2 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+        }
+
+        .panel-header .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Presets */
+        .presets {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        .preset-btn.active {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+        }
+
+        .preset-btn h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .preset-btn p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .preset-btn.active p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Categories */
+        .category {
+            margin-bottom: 25px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .category-header h3 {
+            font-size: 1.1rem;
+            color: var(--accent-primary);
+        }
+
+        .category-toggle {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .category-toggle:hover {
+            background: var(--accent-primary);
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+            padding-left: 34px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .option-info {
+            flex: 1;
+        }
+
+        .option-info label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 3px;
+            cursor: pointer;
+        }
+
+        .option-info small {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border-color);
+            transition: .3s;
+            border-radius: 26px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Code Preview */
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .code-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .code-container {
+            background: #0d0d12;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .code-line {
+            display: flex;
+        }
+
+        .line-number {
+            color: #4b5563;
+            min-width: 40px;
+            user-select: none;
+            text-align: right;
+            padding-right: 15px;
+        }
+
+        .code-content {
+            color: #e2e8f0;
+        }
+
+        .comment { color: #6b7280; }
+        .key { color: #f472b6; }
+        .value { color: #34d399; }
+        .boolean { color: #60a5fa; }
+        .number { color: #fbbf24; }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Custom values */
+        .custom-value {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .custom-value input, .custom-value select {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .custom-value input:focus, .custom-value select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        /* Range slider */
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border-color);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .range-value {
+            display: inline-block;
+            min-width: 50px;
+            text-align: center;
+            background: var(--accent-primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 FiveM Citizen Config Generator</h1>
+            <p>Genera archivos de configuración citizen optimizados para tu servidor</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Panel de Configuración -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="icon">⚙️</div>
+                    <h2>Configuración</h2>
+                </div>
+
+                <!-- Presets -->
+                <div class="presets">
+                    <button class="preset-btn" onclick="applyPreset('realistic')">
+                        <h3>🎯 Realista</h3>
+                        <p>Calidad visual máxima</p>
+                    </button>
+                    <button class="preset-btn" onclick="applyPreset('balanced')">
+                        <h3>⚖️ Equilibrado</h3>
+                        <p>Calidad y rendimiento</p>
+                    </button>
+                    <button class="preset-btn" onclick="applyPreset('performance')">
+                        <h3>🚀 Rendimiento</h3>
+                        <p>Máximos FPS</p>
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="activeOptions">0</div>
+                        <div class="stat-label">Opciones Activas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="estimatedFPS">60</div>
+                        <div class="stat-label">FPS Estimados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="qualityScore">B</div>
+                        <div class="stat-label">Calidad Visual</div>
+                    </div>
+                </div>
+
+                <!-- Categorías -->
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('graphics')">
+                        <div class="category-toggle">▼</div>
+                        <h3>🎨 Gráficos y Renderizado</h3>
+                    </div>
+                    <div class="options-grid" id="graphics">
+                        <div class="option">
+                            <div class="option-info">
+                                <label>shadow_quality</label>
+                                <small>Calidad de sombras (0-3)</small>
+                                <div class="custom-value">
+                                    <input type="range" min="0" max="3" value="2" id="shadow_quality" onchange="updateConfig()">
+                                    <span class="range-value" id="shadow_quality_val">2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>texture_quality</label>
+                                <small>Calidad de texturas (0-2)</small>
+                                <div class="custom-value">
+                                    <input type="range" min="0" max="2" value="2" id="texture_quality" onchange="updateConfig()">
+                                    <span class="range-value" id="texture_quality_val">2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>reflection_quality</label>
+                                <small>Calidad de reflejos</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="reflection_quality" checked onchange="updateConfig()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>msaa</label>
+                                <small>Anti-aliasing (0-4)</small>
+                                <div class="custom-value">
+                                    <input type="range" min="0" max="4" value="2" id="msaa" onchange="updateConfig()">
+                                    <span class="range-value" id="msaa_val">2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>anisotropic_filtering</label>
+                                <small>Filtrado anisotrópico</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="anisotropic_filtering" checked onchange="updateConfig()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('distance')">
+                        <div class="category-toggle">▼</div>
+                        <h3>📏 Distancia de Dibujo</h3>
+                    </div>
+                    <div class="options-grid" id="distance">
+                        <div class="option">
+                            <div class="option-info">
+                                <label>lod_distance</label>
+                                <small>Distancia LOD (1.0 - 5.0)</small>
+                                <div class="custom-value">
+                                    <input type="range" min="10" max="50" value="25" id="lod_distance" onchange="updateConfig()">
+                                    <span class="range-value" id="lod_distance_val">2.5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>entity_distance</label>
+                                <small>Distancia de entidades</small>
+                                <div class="custom-value">
+                                    <select id="entity_distance" onchange="updateConfig()">
+                                        <option value="low">Baja (500m)</option>
+                                        <option value="medium" selected>Media (1000m)</option>
+                                        <option value="high">Alta (2000m)</option>
+                                        <option value="ultra">Ultra (5000m)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>shadow_distance</label>
+                                <small>Distancia de sombras</small>
+                                <div class="custom-value">
+                                    <select id="shadow_distance" onchange="updateConfig()">
+                                        <option value="100">100m</option>
+                                        <option value="200" selected>200m</option>
+                                        <option value="400">400m</option>
+                                        <option value="800">800m</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('performance')">
+                        <div class="category-toggle">▼</div>
+                        <h3>⚡ Optimización</h3>
+                    </div>
+                    <div class="options-grid" id="performance">
+                        <div class="option">
+                            <div class="option-info">
+                                <label>disable_mp_preloads</label>
+                                <small>Deshabilitar precargas MP</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="disable_mp_preloads" checked onchange="updateConfig()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>stream_memory</label>
+                                <small>Memoria de streaming (MB)</small>
+                                <div class="custom-value">
+                                    <input type="number" value="1024" min="256" max="8192" step="256" id="stream_memory" onchange="updateConfig()">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>max_texture_resolution</label>
+                                <small>Resolución máxima de texturas</small>
+                                <div class="custom-value">
+                                    <select id="max_texture_resolution" onchange="updateConfig()">
+                                        <option value="256">256x256</option>
+                                        <option value="512">512x512</option>
+                                        <option value="1024">1024x1024</option>
+                                        <option value="2048" selected>2048x2048</option>
+                                        <option value="4096">4096x4096</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>async_loading</label>
+                                <small>Carga asíncrona</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="async_loading" checked onchange="updateConfig()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('network')">
+                        <div class="category-toggle">▼</div>
+                        <h3>🌐 Red y Sincronización</h3>
+                    </div>
+                    <div class="options-grid" id="network">
+                        <div class="option">
+                            <div class="option-info">
+                                <label>net_sync_interval</label>
+                                <small>Intervalo de sincronización (ms)</small>
+                                <div class="custom-value">
+                                    <input type="number" value="50" min="20" max="200" id="net_sync_interval" onchange="updateConfig()">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>net_compressor</label>
+                                <small>Compresión de red</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="net_compressor" checked onchange="updateConfig()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>high_priority_player</label>
+                                <small>Prioridad alta para jugador</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="high_priority_player" checked onchange="updateConfig()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-header" onclick="toggleCategory('extras')">
+                        <div class="category-toggle">▼</div>
+                        <h3>✨ Extras</h3>
+                    </div>
+                    <div class="options-grid" id="extras">
+                        <div class="option">
+                            <div class="option-info">
+                                <label>disable_intro</label>
+                                <small>Saltar intro del juego</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="disable_intro" checked onchange="updateConfig()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>dev_mode</label>
+                                <small>Modo desarrollador</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="dev_mode" onchange="updateConfig()">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="option">
+                            <div class="option-info">
+                                <label>fps_limit</label>
+                                <small>Límite de FPS (0 = ilimitado)</small>
+                                <div class="custom-value">
+                                    <input type="number" value="0" min="0" max="240" id="fps_limit" onchange="updateConfig()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Vista Previa -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="icon">📄</div>
+                    <h2>Vista Previa del Código</h2>
+                </div>
+
+                <div class="code-header">
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">citizen.cfg</span>
+                    <div class="code-actions">
+                        <button class="btn btn-secondary" onclick="copyToClipboard()">
+                            📋 Copiar
+                        </button>
+                        <button class="btn btn-primary" onclick="downloadConfig()">
+                            💾 Descargar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="code-container" id="codePreview">
+                    <!-- El código se genera aquí -->
+                </div>
+
+                <div style="margin-top: 20px; padding: 15px; background: var(--bg-secondary); border-radius: 10px; border-left: 4px solid var(--accent-warning);">
+                    <strong style="color: var(--accent-warning);">⚠️ Importante:</strong>
+                    <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.9rem;">
+                        Guarda este archivo como <code>citizen.cfg</code> en la carpeta raíz de tu servidor FiveM. 
+                        Reinicia el servidor después de aplicar cambios.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">✅ Copiado al portapapeles</div>
+
+    <script>
+        // Configuraciones predefinidas
+        const presets = {
+            realistic: {
+                shadow_quality: 3,
+                texture_quality: 2,
+                reflection_quality: true,
+                msaa: 4,
+                anisotropic_filtering: true,
+                lod_distance: 50,
+                entity_distance: 'ultra',
+                shadow_distance: '800',
+                disable_mp_preloads: false,
+                stream_memory: 2048,
+                max_texture_resolution: 4096,
+                async_loading: true,
+                net_sync_interval: 30,
+                net_compressor: true,
+                high_priority_player: true,
+                disable_intro: true,
+                dev_mode: false,
+                fps_limit: 0
+            },
+            balanced: {
+                shadow_quality: 2,
+                texture_quality: 2,
+                reflection_quality: true,
+                msaa: 2,
+                anisotropic_filtering: true,
+                lod_distance: 30,
+                entity_distance: 'medium',
+                shadow_distance: '200',
+                disable_mp_preloads: true,
+                stream_memory: 1024,
+                max_texture_resolution: 2048,
+                async_loading: true,
+                net_sync_interval: 50,
+                net_compressor: true,
+                high_priority_player: true,
+                disable_intro: true,
+                dev_mode: false,
+                fps_limit: 120
+            },
+            performance: {
+                shadow_quality: 0,
+                texture_quality: 0,
+                reflection_quality: false,
+                msaa: 0,
+                anisotropic_filtering: false,
+                lod_distance: 15,
+                entity_distance: 'low',
+                shadow_distance: '100',
+                disable_mp_preloads: true,
+                stream_memory: 512,
+                max_texture_resolution: 1024,
+                async_loading: true,
+                net_sync_interval: 100,
+                net_compressor: true,
+                high_priority_player: true,
+                disable_intro: true,
+                dev_mode: false,
+                fps_limit: 0
+            }
+        };
+
+        // Generar el código de configuración
+        function generateConfig() {
+            const config = {
+                // Gráficos
+                shadow_quality: document.getElementById('shadow_quality').value,
+                texture_quality: document.getElementById('texture_quality').value,
+                reflection_quality: document.getElementById('reflection_quality').checked,
+                msaa: document.getElementById('msaa').value,
+                anisotropic_filtering: document.getElementById('anisotropic_filtering').checked,
+                
+                // Distancia
+                lod_distance: (document.getElementById('lod_distance').value / 10).toFixed(1),
+                entity_distance: document.getElementById('entity_distance').value,
+                shadow_distance: document.getElementById('shadow_distance').value,
+                
+                // Rendimiento
+                disable_mp_preloads: document.getElementById('disable_mp_preloads').checked,
+                stream_memory: document.getElementById('stream_memory').value,
+                max_texture_resolution: document.getElementById('max_texture_resolution').value,
+                async_loading: document.getElementById('async_loading').checked,
+                
+                // Red
+                net_sync_interval: document.getElementById('net_sync_interval').value,
+                net_compressor: document.getElementById('net_compressor').checked,
+                high_priority_player: document.getElementById('high_priority_player').checked,
+                
+                // Extras
+                disable_intro: document.getElementById('disable_intro').checked,
+                dev_mode: document.getElementById('dev_mode').checked,
+                fps_limit: document.getElementById('fps_limit').value
+            };
+
+            return config;
+        }
+
+        // Actualizar vista previa
+        function updateConfig() {
+            const config = generateConfig();
+            
+            // Actualizar valores mostrados
+            document.getElementById('shadow_quality_val').textContent = config.shadow_quality;
+            document.getElementById('texture_quality_val').textContent = config.texture_quality;
+            document.getElementById('msaa_val').textContent = config.msaa;
+            document.getElementById('lod_distance_val').textContent = config.lod_distance;
+
+            // Generar código
+            let code = `<span class="comment"># FiveM Citizen Configuration</span>\n`;
+            code += `<span class="comment"># Generated by FiveM Config Generator</span>\n`;
+            code += `<span class="comment"># https://venice.ai</span>\n\n`;
+            
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="comment"># GRAPHICS SETTINGS</span>\n`;
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="key">shadow_quality</span> <span class="number">${config.shadow_quality}</span>\n`;
+            code += `<span class="key">texture_quality</span> <span class="number">${config.texture_quality}</span>\n`;
+            code += `<span class="key">reflection_quality</span> <span class="boolean">${config.reflection_quality}</span>\n`;
+            code += `<span class="key">msaa</span> <span class="number">${config.msaa}</span>\n`;
+            code += `<span class="key">anisotropic_filtering</span> <span class="boolean">${config.anisotropic_filtering}</span>\n\n`;
+            
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="comment"># DRAW DISTANCE</span>\n`;
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="key">lod_distance</span> <span class="number">${config.lod_distance}</span>\n`;
+            
+            const entityDistValues = { low: 500, medium: 1000, high: 2000, ultra: 5000 };
+            code += `<span class="key">entity_distance</span> <span class="number">${entityDistValues[config.entity_distance]}</span>\n`;
+            code += `<span class="key">shadow_distance</span> <span class="number">${config.shadow_distance}</span>\n\n`;
+            
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="comment"># PERFORMANCE OPTIMIZATION</span>\n`;
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="key">disable_mp_preloads</span> <span class="boolean">${config.disable_mp_preloads}</span>\n`;
+            code += `<span class="key">stream_memory</span> <span class="number">${config.stream_memory}</span>\n`;
+            code += `<span class="key">max_texture_resolution</span> <span class="number">${config.max_texture_resolution}</span>\n`;
+            code += `<span class="key">async_loading</span> <span class="boolean">${config.async_loading}</span>\n\n`;
+            
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="comment"># NETWORK SETTINGS</span>\n`;
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="key">net_sync_interval</span> <span class="number">${config.net_sync_interval}</span>\n`;
+            code += `<span class="key">net_compressor</span> <span class="boolean">${config.net_compressor}</span>\n`;
+            code += `<span class="key">high_priority_player</span> <span class="boolean">${config.high_priority_player}</span>\n\n`;
+            
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="comment"># MISC SETTINGS</span>\n`;
+            code += `<span class="comment"># ============================================</span>\n`;
+            code += `<span class="key">disable_intro</span> <span class="boolean">${config.disable_intro}</span>\n`;
+            code += `<span class="key">dev_mode</span> <span class="boolean">${config.dev_mode}</span>\n`;
+            code += `<span class="key">fps_limit</span> <span class="number">${config.fps_limit}</span>\n`;
+
+            // Formatear con números de línea
+            const lines = code.split('\n');
+            const formattedCode = lines.map((line, index) => {
+                return `<div class="code-line"><span class="line-number">${index + 1}</span><span class="code-content">${line}</span></div>`;
+            }).join('');
+
+            document.getElementById('codePreview').innerHTML = formattedCode;
+            
+            // Actualizar estadísticas
+            updateStats(config);
+        }
+
+        // Actualizar estadísticas
+        function updateStats(config) {
+            let activeCount = 0;
+            if (config.reflection_quality) activeCount++;
+            if (config.anisotropic_filtering) activeCount++;
+            if (config.async_loading) activeCount++;
+            if (config.net_compressor) activeCount++;
+            if (config.high_priority_player) activeCount++;
+            if (config.disable_intro) activeCount++;
+            
+            document.getElementById('activeOptions').textContent = activeCount + 6; // +6 por los sliders
+
+            // Calcular FPS estimados
+            let fps = 60;
+            if (config.shadow_quality == 0) fps += 15;
+            if (config.shadow_quality == 3) fps -= 10;
+            if (config.msaa == 0) fps += 10;
+            if (config.msaa == 4) fps -= 15;
+            if (config.texture_quality == 0) fps += 5;
+            if (entityDistValues[config.entity_distance] > 2000) fps -= 10;
+            
+            document.getElementById('estimatedFPS').textContent = Math.max(30, fps);
+
+            // Calcular calidad visual
+            let quality = 0;
+            quality += parseInt(config.shadow_quality) * 10;
+            quality += parseInt(config.texture_quality) * 15;
+            if (config.reflection_quality) quality += 10;
+            quality += parseInt(config.msaa) * 5;
+            if (config.anisotropic_filtering) quality += 10;
+            
+            let grade = 'D';
+            if (quality > 80) grade = 'S';
+            else if (quality > 60) grade = 'A';
+            else if (quality > 40) grade = 'B';
+            else if (quality > 20) grade = 'C';
+            
+            document.getElementById('qualityScore').textContent = grade;
+        }
+
+        const entityDistValues = { low: 500, medium: 1000, high: 2000, ultra: 5000 };
+
+        // Aplicar preset
+        function applyPreset(name) {
+            const preset = presets[name];
+            
+            // Actualizar UI
+            document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.preset-btn').classList.add('active');
+            
+            // Aplicar valores
+            for (const [key, value] of Object.entries(preset)) {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (typeof value === 'boolean') {
+                        element.checked = value;
+                    } else {
+                        element.value = value;
+                    }
+                }
+            }
+            
+            updateConfig();
+        }
+
+        // Toggle categoría
+        function toggleCategory(id) {
+            const element = document.getElementById(id);
+            element.style.display = element.style.display === 'none' ? 'grid' : 'none';
+        }
+
+        // Copiar al portapapeles
+        function copyToClipboard() {
+            const config = generateConfig();
+            let text = `# FiveM Citizen Configuration\n`;
+            text += `# Generated by FiveM Config Generator\n\n`;
+            text += `shadow_quality ${config.shadow_quality}\n`;
+            text += `texture_quality ${config.texture_quality}\n`;
+            text += `reflection_quality ${config.reflection_quality}\n`;
+            text += `msaa ${config.msaa}\n`;
+            text += `anisotropic_filtering ${config.anisotropic_filtering}\n`;
+            text += `lod_distance ${config.lod_distance}\n`;
+            text += `entity_distance ${entityDistValues[config.entity_distance]}\n`;
+            text += `shadow_distance ${config.shadow_distance}\n`;
+            text += `disable_mp_preloads ${config.disable_mp_preloads}\n`;
+            text += `stream_memory ${config.stream_memory}\n`;
+            text += `max_texture_resolution ${config.max_texture_resolution}\n`;
+            text += `async_loading ${config.async_loading}\n`;
+            text += `net_sync_interval ${config.net_sync_interval}\n`;
+            text += `net_compressor ${config.net_compressor}\n`;
+            text += `high_priority_player ${config.high_priority_player}\n`;
+            text += `disable_intro ${config.disable_intro}\n`;
+            text += `dev_mode ${config.dev_mode}\n`;
+            text += `fps_limit ${config.fps_limit}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            });
+        }
+
+        // Descargar archivo
+        function downloadConfig() {
+            const config = generateConfig();
+            let content = `# FiveM Citizen Configuration\n`;
+            content += `# Generated by FiveM Config Generator\n\n`;
+            content += `shadow_quality ${config.shadow_quality}\n`;
+            content += `texture_quality ${config.texture_quality}\n`;
+            content += `reflection_quality ${config.reflection_quality}\n`;
+            content += `msaa ${config.msaa}\n`;
+            content += `anisotropic_filtering ${config.anisotropic_filtering}\n`;
+            content += `lod_distance ${config.lod_distance}\n`;
+            content += `entity_distance ${entityDistValues[config.entity_distance]}\n`;
+            content += `shadow_distance ${config.shadow_distance}\n`;
+            content += `disable_mp_preloads ${config.disable_mp_preloads}\n`;
+            content += `stream_memory ${config.stream_memory}\n`;
+            content += `max_texture_resolution ${config.max_texture_resolution}\n`;
+            content += `async_loading ${config.async_loading}\n`;
+            content += `net_sync_interval ${config.net_sync_interval}\n`;
+            content += `net_compressor ${config.net_compressor}\n`;
+            content += `high_priority_player ${config.high_priority_player}\n`;
+            content += `disable_intro ${config.disable_intro}\n`;
+            content += `dev_mode ${config.dev_mode}\n`;
+            content += `fps_limit ${config.fps_limit}`;
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'citizen.cfg';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Inicializar
+        updateConfig();
+    </script>
+</body>
+</html>
