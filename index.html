@@ -101,7 +101,6 @@
             font-size: 1.2rem;
         }
 
-        /* Presets */
         .presets {
             display: flex;
             gap: 15px;
@@ -146,7 +145,6 @@
             color: rgba(255,255,255,0.8);
         }
 
-        /* Categories */
         .category {
             margin-bottom: 25px;
         }
@@ -217,7 +215,6 @@
             font-size: 0.85rem;
         }
 
-        /* Toggle Switch */
         .switch {
             position: relative;
             width: 50px;
@@ -262,7 +259,6 @@
             transform: translateX(24px);
         }
 
-        /* Code Preview */
         .code-header {
             display: flex;
             justify-content: space-between;
@@ -339,7 +335,6 @@
         .boolean { color: #60a5fa; }
         .number { color: #fbbf24; }
 
-        /* Stats */
         .stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -367,7 +362,6 @@
             margin-top: 5px;
         }
 
-        /* Toast */
         .toast {
             position: fixed;
             bottom: 30px;
@@ -388,7 +382,6 @@
             opacity: 1;
         }
 
-        /* Custom values */
         .custom-value {
             display: flex;
             align-items: center;
@@ -410,7 +403,6 @@
             border-color: var(--accent-primary);
         }
 
-        /* Range slider */
         input[type="range"] {
             width: 100%;
             height: 6px;
@@ -444,35 +436,32 @@
 <body>
     <div class="container">
         <header>
-            <h1>🎮 FiveM Citizen Config Generator</h1>
+            <h1>FiveM Citizen Config Generator</h1>
             <p>Genera archivos de configuración citizen optimizados para tu servidor</p>
         </header>
 
         <div class="main-grid">
-            <!-- Panel de Configuración -->
             <div class="panel">
                 <div class="panel-header">
                     <div class="icon">⚙️</div>
                     <h2>Configuración</h2>
                 </div>
 
-                <!-- Presets -->
                 <div class="presets">
                     <button class="preset-btn" onclick="applyPreset('realistic')">
-                        <h3>🎯 Realista</h3>
+                        <h3>Realista</h3>
                         <p>Calidad visual máxima</p>
                     </button>
                     <button class="preset-btn" onclick="applyPreset('balanced')">
-                        <h3>⚖️ Equilibrado</h3>
+                        <h3>Equilibrado</h3>
                         <p>Calidad y rendimiento</p>
                     </button>
                     <button class="preset-btn" onclick="applyPreset('performance')">
-                        <h3>🚀 Rendimiento</h3>
+                        <h3>Rendimiento</h3>
                         <p>Máximos FPS</p>
                     </button>
                 </div>
 
-                <!-- Stats -->
                 <div class="stats">
                     <div class="stat-card">
                         <div class="stat-value" id="activeOptions">0</div>
@@ -488,11 +477,10 @@
                     </div>
                 </div>
 
-                <!-- Categorías -->
                 <div class="category">
                     <div class="category-header" onclick="toggleCategory('graphics')">
                         <div class="category-toggle">▼</div>
-                        <h3>🎨 Gráficos y Renderizado</h3>
+                        <h3>Gráficos y Renderizado</h3>
                     </div>
                     <div class="options-grid" id="graphics">
                         <div class="option">
@@ -551,7 +539,7 @@
                 <div class="category">
                     <div class="category-header" onclick="toggleCategory('distance')">
                         <div class="category-toggle">▼</div>
-                        <h3>📏 Distancia de Dibujo</h3>
+                        <h3>Distancia de Dibujo</h3>
                     </div>
                     <div class="options-grid" id="distance">
                         <div class="option">
@@ -598,7 +586,7 @@
                 <div class="category">
                     <div class="category-header" onclick="toggleCategory('performance')">
                         <div class="category-toggle">▼</div>
-                        <h3>⚡ Optimización</h3>
+                        <h3>Optimización</h3>
                     </div>
                     <div class="options-grid" id="performance">
                         <div class="option">
@@ -651,7 +639,7 @@
                 <div class="category">
                     <div class="category-header" onclick="toggleCategory('network')">
                         <div class="category-toggle">▼</div>
-                        <h3>🌐 Red y Sincronización</h3>
+                        <h3>Red y Sincronización</h3>
                     </div>
                     <div class="options-grid" id="network">
                         <div class="option">
@@ -689,7 +677,7 @@
                 <div class="category">
                     <div class="category-header" onclick="toggleCategory('extras')">
                         <div class="category-toggle">▼</div>
-                        <h3>✨ Extras</h3>
+                        <h3>Extras</h3>
                     </div>
                     <div class="options-grid" id="extras">
                         <div class="option">
@@ -725,7 +713,6 @@
                 </div>
             </div>
 
-            <!-- Panel de Vista Previa -->
             <div class="panel">
                 <div class="panel-header">
                     <div class="icon">📄</div>
@@ -736,20 +723,18 @@
                     <span style="color: var(--text-secondary); font-size: 0.9rem;">citizen.cfg</span>
                     <div class="code-actions">
                         <button class="btn btn-secondary" onclick="copyToClipboard()">
-                            📋 Copiar
+                            Copiar
                         </button>
                         <button class="btn btn-primary" onclick="downloadConfig()">
-                            💾 Descargar
+                            Descargar
                         </button>
                     </div>
                 </div>
 
-                <div class="code-container" id="codePreview">
-                    <!-- El código se genera aquí -->
-                </div>
+                <div class="code-container" id="codePreview"></div>
 
                 <div style="margin-top: 20px; padding: 15px; background: var(--bg-secondary); border-radius: 10px; border-left: 4px solid var(--accent-warning);">
-                    <strong style="color: var(--accent-warning);">⚠️ Importante:</strong>
+                    <strong style="color: var(--accent-warning);">Importante:</strong>
                     <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.9rem;">
                         Guarda este archivo como <code>citizen.cfg</code> en la carpeta raíz de tu servidor FiveM. 
                         Reinicia el servidor después de aplicar cambios.
@@ -759,10 +744,9 @@
         </div>
     </div>
 
-    <div class="toast" id="toast">✅ Copiado al portapapeles</div>
+    <div class="toast" id="toast">Copiado al portapapeles</div>
 
     <script>
-        // Configuraciones predefinidas
         const presets = {
             realistic: {
                 shadow_quality: 3,
@@ -826,55 +810,40 @@
             }
         };
 
-        // Generar el código de configuración
         function generateConfig() {
             const config = {
-                // Gráficos
                 shadow_quality: document.getElementById('shadow_quality').value,
                 texture_quality: document.getElementById('texture_quality').value,
                 reflection_quality: document.getElementById('reflection_quality').checked,
                 msaa: document.getElementById('msaa').value,
                 anisotropic_filtering: document.getElementById('anisotropic_filtering').checked,
-                
-                // Distancia
                 lod_distance: (document.getElementById('lod_distance').value / 10).toFixed(1),
                 entity_distance: document.getElementById('entity_distance').value,
                 shadow_distance: document.getElementById('shadow_distance').value,
-                
-                // Rendimiento
                 disable_mp_preloads: document.getElementById('disable_mp_preloads').checked,
                 stream_memory: document.getElementById('stream_memory').value,
                 max_texture_resolution: document.getElementById('max_texture_resolution').value,
                 async_loading: document.getElementById('async_loading').checked,
-                
-                // Red
                 net_sync_interval: document.getElementById('net_sync_interval').value,
                 net_compressor: document.getElementById('net_compressor').checked,
                 high_priority_player: document.getElementById('high_priority_player').checked,
-                
-                // Extras
                 disable_intro: document.getElementById('disable_intro').checked,
                 dev_mode: document.getElementById('dev_mode').checked,
                 fps_limit: document.getElementById('fps_limit').value
             };
-
             return config;
         }
 
-        // Actualizar vista previa
         function updateConfig() {
             const config = generateConfig();
             
-            // Actualizar valores mostrados
             document.getElementById('shadow_quality_val').textContent = config.shadow_quality;
             document.getElementById('texture_quality_val').textContent = config.texture_quality;
             document.getElementById('msaa_val').textContent = config.msaa;
             document.getElementById('lod_distance_val').textContent = config.lod_distance;
 
-            // Generar código
             let code = `<span class="comment"># FiveM Citizen Configuration</span>\n`;
-            code += `<span class="comment"># Generated by FiveM Config Generator</span>\n`;
-            code += `<span class="comment"># https://venice.ai</span>\n\n`;
+            code += `<span class="comment"># Generated by FiveM Config Generator</span>\n\n`;
             
             code += `<span class="comment"># ============================================</span>\n`;
             code += `<span class="comment"># GRAPHICS SETTINGS</span>\n`;
@@ -916,19 +885,15 @@
             code += `<span class="key">dev_mode</span> <span class="boolean">${config.dev_mode}</span>\n`;
             code += `<span class="key">fps_limit</span> <span class="number">${config.fps_limit}</span>\n`;
 
-            // Formatear con números de línea
             const lines = code.split('\n');
             const formattedCode = lines.map((line, index) => {
                 return `<div class="code-line"><span class="line-number">${index + 1}</span><span class="code-content">${line}</span></div>`;
             }).join('');
 
             document.getElementById('codePreview').innerHTML = formattedCode;
-            
-            // Actualizar estadísticas
             updateStats(config);
         }
 
-        // Actualizar estadísticas
         function updateStats(config) {
             let activeCount = 0;
             if (config.reflection_quality) activeCount++;
@@ -938,20 +903,20 @@
             if (config.high_priority_player) activeCount++;
             if (config.disable_intro) activeCount++;
             
-            document.getElementById('activeOptions').textContent = activeCount + 6; // +6 por los sliders
+            document.getElementById('activeOptions').textContent = activeCount + 6;
 
-            // Calcular FPS estimados
             let fps = 60;
             if (config.shadow_quality == 0) fps += 15;
             if (config.shadow_quality == 3) fps -= 10;
             if (config.msaa == 0) fps += 10;
             if (config.msaa == 4) fps -= 15;
             if (config.texture_quality == 0) fps += 5;
+            
+            const entityDistValues = { low: 500, medium: 1000, high: 2000, ultra: 5000 };
             if (entityDistValues[config.entity_distance] > 2000) fps -= 10;
             
             document.getElementById('estimatedFPS').textContent = Math.max(30, fps);
 
-            // Calcular calidad visual
             let quality = 0;
             quality += parseInt(config.shadow_quality) * 10;
             quality += parseInt(config.texture_quality) * 15;
@@ -968,17 +933,12 @@
             document.getElementById('qualityScore').textContent = grade;
         }
 
-        const entityDistValues = { low: 500, medium: 1000, high: 2000, ultra: 5000 };
-
-        // Aplicar preset
         function applyPreset(name) {
             const preset = presets[name];
             
-            // Actualizar UI
             document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
             event.target.closest('.preset-btn').classList.add('active');
             
-            // Aplicar valores
             for (const [key, value] of Object.entries(preset)) {
                 const element = document.getElementById(key);
                 if (element) {
@@ -993,15 +953,15 @@
             updateConfig();
         }
 
-        // Toggle categoría
         function toggleCategory(id) {
             const element = document.getElementById(id);
             element.style.display = element.style.display === 'none' ? 'grid' : 'none';
         }
 
-        // Copiar al portapapeles
         function copyToClipboard() {
             const config = generateConfig();
+            const entityDistValues = { low: 500, medium: 1000, high: 2000, ultra: 5000 };
+            
             let text = `# FiveM Citizen Configuration\n`;
             text += `# Generated by FiveM Config Generator\n\n`;
             text += `shadow_quality ${config.shadow_quality}\n`;
@@ -1030,9 +990,10 @@
             });
         }
 
-        // Descargar archivo
         function downloadConfig() {
             const config = generateConfig();
+            const entityDistValues = { low: 500, medium: 1000, high: 2000, ultra: 5000 };
+            
             let content = `# FiveM Citizen Configuration\n`;
             content += `# Generated by FiveM Config Generator\n\n`;
             content += `shadow_quality ${config.shadow_quality}\n`;
@@ -1063,7 +1024,6 @@
             URL.revokeObjectURL(url);
         }
 
-        // Inicializar
         updateConfig();
     </script>
 </body>
